@@ -4,30 +4,54 @@ Arduino sketch for the [LILYGO T-Display S3 AMOLED 1.43](https://wiki.lilygo.cc/
 
 ## Wi-Fi setup
 
-The display lists nearby 2.4GHz networks. Tap a network, enter its password using the on-screen keyboard, and tap **Join**. Use **Page** to cycle between lowercase, uppercase, numbers, and symbols. Open networks connect without a password. After a successful connection the sketch saves the network and password in ESP32 nonvolatile storage and reconnects at startup. Failed connection attempts do not replace saved credentials. Tap **Networks** to choose another network.
+At start-up the board joins the saved network, or lists the 2.4GHz networks in range, strongest first, with signal strength and a lock on protected ones. Tap a network, type its password and tap **Join**. The keyboard shows groups of characters; tapping a group opens large keys, lowercase and uppercase for letters. The eye button shows or hides the password.
 
-The keyboard accepts printable ASCII passwords; hidden networks and enterprise authentication are not supported. Credentials are stored in plaintext unless flash encryption is enabled separately. The sketch does not configure flash encryption.
+A network and its password are saved only after that network has connected and given the board an address. A failed attempt says why and leaves the saved network as it was. **Forget** erases the saved network. Passwords of 8 to 63 printable ASCII characters are accepted; hidden, enterprise (802.1X) and WEP networks are not supported. The password is stored in plaintext unless flash encryption is enabled separately, which the sketch does not do.
 
-## Board support
+## Devices
 
-The sketch initializes the display, touch I2C bus, and microSD SPI bus, probes the RTC and power-management controller, and reports their presence and battery ADC measurement on USB serial. The RTC and power-management controller are not configured; Bluetooth, USB OTG, and expansion peripherals are available through the ESP32 Arduino core but are not configured by the sketch.
+The **Device** button opens a page for each part of the board, and the serial port (115200 baud) takes commands for all of them; send `help` for the list.
 
-The board may use an SH8601 or CO5300 display controller. SH8601 is selected by default; change `DISPLAY_CO5300` to `1` at the top of the sketch for a CO5300 panel.
+| Part | Screen | Serial commands |
+|---|---|---|
+| AMOLED display | Brightness; dims after 1 minute idle, off after 5 minutes | `brightness` |
+| Touch | Touch test: position and gesture | `touch`, `i2c` |
+| Real-time clock | Time with UTC offset, network sync, alarm | `rtc`: read, set, sync, alarm, timer |
+| Charger and battery | Voltages, charge state, charging on or off, battery fitted, 5V output, power off | `pmu`, `battery` |
+| microSD and flash storage | Mount, read/write test, format flash | `sd`, `flash` |
+| Bluetooth LE | Battery service, scan for devices | `ble` |
+| USB | Mode and host state; keyboard test in USB-OTG mode | `usb` |
+| Qwiic connector and headers | Qwiic I2C scan, free GPIO list | `qwiic`, `gpio` |
+| Sleep and system | Light and deep sleep, restart, memory, uptime | `sleep`, `restart` |
+| BOOT button | Short press: screen on or off. Long press: Device menu | `button` |
 
-**Power:** LILYGO warns that the SY6970 output can be unstable when powered from 5V without a battery. Connect a battery or disable its battery channel using appropriate power-management software before operating that way. This sketch does not change the battery channel.
+The clock is set from network time after each connection. The RESET button restarts the board.
+
+**Running without a battery:** LILYGO warns that the SY6970 output is unstable when the board is powered from 5V with no battery. Set **Battery: no** on the Power page (or `pmu fitted no`) before relying on that; the sketch then disconnects the battery switch and charging whenever USB power is present. The setting is saved.
 
 ## Build and upload
 
-Install the Espressif ESP32 Arduino core and **GFX Library for Arduino** (tested for compilation with ESP32 core 3.3.12 and GFX 1.7.0). Open `firmware\BoardSetup\BoardSetup.ino` in Arduino IDE and select **ESP32S3 Dev Module**, 16MB flash, OPI PSRAM, QIO flash mode, Hardware CDC and JTAG, and USB CDC on boot. Select the board's serial port and upload.
+Install:
+
+- Espressif ESP32 Arduino core 3.3.12
+- GFX Library for Arduino 1.7.0
+- lvgl 9.3.0
+
+LVGL is configured by `firmware\BoardSetup\build_opt.h`; no `lv_conf.h` is needed. The display controller is SH8601 by default; for a CO5300 panel set `DISPLAY_CO5300` to `1` in `firmware\BoardSetup\board_display.h`.
+
+In Arduino IDE open `firmware\BoardSetup\BoardSetup.ino`, select **ESP32S3 Dev Module** with 16MB flash, OPI PSRAM, the **16M Flash (3MB APP/9.9MB FATFS)** partition scheme, USB CDC on boot and USB mode **Hardware CDC and JTAG**, then upload. USB mode **USB-OTG (TinyUSB)** enables the USB keyboard test.
 
 With Arduino CLI:
 
 ```powershell
-arduino-cli compile --fqbn "esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,USBMode=hwcdc,CDCOnBoot=cdc,PartitionScheme=app3M_fat9M_16MB" firmware\BoardSetup
-arduino-cli upload -p COMx --fqbn "esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,USBMode=hwcdc,CDCOnBoot=cdc,PartitionScheme=app3M_fat9M_16MB" firmware\BoardSetup
+$fqbn = "esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,USBMode=hwcdc,CDCOnBoot=cdc,PartitionScheme=app3M_fat9M_16MB"
+arduino-cli compile --fqbn $fqbn firmware\BoardSetup
+arduino-cli upload -p COMx --fqbn $fqbn firmware\BoardSetup
 ```
 
-Replace `COMx` with the device port. The sketch has not been verified on physical hardware.
+Replace `COMx` with the device port. For USB-OTG use `USBMode=default`; for a CO5300 panel without editing the header add `--build-property "compiler.cpp.extra_flags=-DDISPLAY_CO5300=1"`.
+
+The sketch builds for both display controllers and both USB modes, but has not been run on physical hardware.
 
 ## Reference material
 
