@@ -200,7 +200,7 @@ namespace console {
     } else if (command == "touch") {
       touchPanel::Point point;
       if (touchPanel::read(point)) {
-        Serial.printf("x %d, y %d, gesture %s, chip 0x%02x\n", point.x, point.y, touchPanel::gesture(), touchPanel::deviceId());
+        Serial.printf("x %d, y %d (controller %d, %d), gesture %s, chip 0x%02x\n", point.x, point.y, point.rawX, point.rawY, touchPanel::gesture(), touchPanel::deviceId());
       } else {
         Serial.printf("No finger, gesture %s, chip 0x%02x\n", touchPanel::gesture(), touchPanel::deviceId());
       }

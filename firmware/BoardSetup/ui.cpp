@@ -40,6 +40,7 @@ namespace ui {
   static lv_obj_t *signalLabel = nullptr;
   static lv_obj_t *pageTitle = nullptr;
   static lv_obj_t *pageBody = nullptr;
+  static lv_obj_t *touchMarker = nullptr;
   static lv_obj_t *pageButtons[pageButtonCount] = {};
 
   static lv_obj_t *label(lv_obj_t *parent, const std::string &text, const lv_font_t *font, uint32_t color, int x, int y, int width) {
@@ -93,7 +94,7 @@ namespace ui {
     return object;
   }
 
-  // Touches near the top or bottom of the round panel land less accurately, so these buttons take taps just outside them.
+  // Buttons near the rim also take taps just outside them.
   static void edgeButton(lv_obj_t *object, int margin) {
     lv_obj_set_ext_click_area(object, margin);
   }
@@ -108,6 +109,7 @@ namespace ui {
     signalLabel = nullptr;
     pageTitle = nullptr;
     pageBody = nullptr;
+    touchMarker = nullptr;
     for (lv_obj_t *&panel: modePanels) {
       panel = nullptr;
     }
@@ -544,6 +546,16 @@ namespace ui {
       lv_label_set_text(pageBody, page.body.c_str());
     }
     layoutPageButtons(page);
+  }
+
+  void markTouch(int x, int y) {
+    if (pageBody == nullptr) {
+      return;
+    }
+    if (touchMarker == nullptr) {
+      touchMarker = box(lv_screen_active(), 0, 0, 24, 24, colorError, LV_RADIUS_CIRCLE);
+    }
+    lv_obj_set_pos(touchMarker, x - 12, y - 12);
   }
 
   void showNotice(const std::string &text) {

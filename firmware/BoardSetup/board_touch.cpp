@@ -14,6 +14,16 @@ namespace touchPanel {
 
   static uint8_t id = 0;
 
+  static int toScreen(int raw, int rawCentre) {
+    if (raw <= 1) {
+      return touchRimLow;
+    }
+    if (raw >= screenSize - 1) {
+      return touchRimHigh;
+    }
+    return constrain(screenSize / 2 + (raw - rawCentre) * 100 / touchScalePercent, 0, screenSize - 1);
+  }
+
   bool begin() {
     return setGestureMode(false);
   }
@@ -26,12 +36,14 @@ namespace touchPanel {
     int fingers = data[0] & 0x0f;
     int x = ((data[1] & 0x0f) << 8) | data[2];
     int y = ((data[3] & 0x0f) << 8) | data[4];
+    // The controller reports up to the screen size at its edges.
     if (fingers == 0 || fingers > 2 || x >= screenSize + edgeSlack || y >= screenSize + edgeSlack) {
       return false;
     }
-    // A finger on the glass edge can report just past the screen.
-    point.x = min(x, screenSize - 1);
-    point.y = min(y, screenSize - 1);
+    point.rawX = x;
+    point.rawY = y;
+    point.x = toScreen(x, touchRawCentreX);
+    point.y = toScreen(y, touchRawCentreY);
     return true;
   }
 

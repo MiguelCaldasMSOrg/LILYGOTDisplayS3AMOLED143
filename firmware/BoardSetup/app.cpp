@@ -276,8 +276,9 @@ namespace app {
     String body;
     if (lvglPort::touching(point)) {
       body = "x " + String(point.x) + "  y " + String(point.y);
+      ui::markTouch(point.x, point.y);
     } else {
-      body = "Touch the screen";
+      body = "A dot marks each touch";
     }
     const char *gesture = touchPanel::gesture();
     if (strcmp(gesture, "none") != 0) {

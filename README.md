@@ -15,7 +15,7 @@ The **Device** button opens a page for each part of the board, and the serial po
 | Part | Screen | Serial commands |
 |---|---|---|
 | AMOLED display | Brightness; dims after 1 minute idle, off after 5 minutes | `brightness` |
-| Touch | Touch test: position and gesture | `touch`, `i2c` |
+| Touch | Touch test: position, gesture and a dot where the touch landed | `touch`, `i2c` |
 | Real-time clock | Time with UTC offset, network sync, alarm | `rtc`: read, set, sync, alarm, timer |
 | Charger and battery | Voltages, charge state, charging on or off, battery fitted, 5V output, power off | `pmu`, `battery` |
 | microSD and flash storage | Mount, read/write test, format flash | `sd`, `flash` |
@@ -26,6 +26,8 @@ The **Device** button opens a page for each part of the board, and the serial po
 | BOOT button | Short press: screen on or off. Long press: Device menu | `button` |
 
 The clock is set from network time after each connection. The RESET button restarts the board.
+
+**Touch calibration:** `firmware\BoardSetup\board_config.h` holds a correction measured on one board, whose controller reports positions about 1.19 times further from the centre than the finger. If taps miss on another board, compare the `touch` command's controller values with where the finger is and adjust it. At the very edge, taps can register a few millimetres inward.
 
 **Running without a battery:** LILYGO warns that the SY6970 output is unstable when the board is powered from 5V with no battery. Set **Battery: no** on the Power page (or `pmu fitted no`) before relying on that; the sketch then disconnects the battery switch and charging whenever USB power is present. The setting is saved.
 
@@ -53,9 +55,9 @@ Replace `COMx` with the device port. For USB-OTG use `USBMode=default`; for a CO
 
 ## Tested state
 
-The sketch builds for both display controllers and both USB modes. On a board with an SH8601 panel, in Hardware CDC and JTAG mode and powered from USB without a battery, these work: joining and saving a network from the touch screen, rejoining it at start-up, rejecting a wrong password, Bluetooth scanning, flash storage, RTC alarm and timer, charger readings, timed light and deep sleep, and the I2C devices.
+The sketch builds for both display controllers and both USB modes. On a board with an SH8601 panel, in Hardware CDC and JTAG mode and powered from USB without a battery, these work: the touch screen and its buttons, joining and saving a network, rejoining it at start-up, rejecting a wrong password, Bluetooth scanning, flash storage, RTC alarm and timer, charger readings, timed light and deep sleep, and the I2C devices.
 
-Not verified: the CO5300 panel, the USB keyboard, battery power and charging, a microSD card, the Qwiic connector and GPIO headers, the BOOT button, dimming, and touch accuracy near the top and bottom of the screen.
+Not verified: the CO5300 panel, the USB keyboard, battery power and charging, a microSD card, the Qwiic connector and GPIO headers, the BOOT button and dimming.
 
 ## Reference material
 

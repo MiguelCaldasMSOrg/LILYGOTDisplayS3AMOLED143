@@ -5,8 +5,12 @@
 // FT3168 capacitive touch controller. It has no reset GPIO, so it is never put into hibernation.
 namespace touchPanel {
   struct Point {
+    // Position on the screen.
     int x = 0;
     int y = 0;
+    // As reported by the controller.
+    int rawX = 0;
+    int rawY = 0;
   };
 
   bool begin();
