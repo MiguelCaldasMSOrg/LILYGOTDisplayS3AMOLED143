@@ -57,8 +57,6 @@ Replace `COMx` with the device port.
 
 On a board powered from USB without a battery, these work: the touch screen and its buttons, joining and saving a network, rejoining it at start-up, rejecting a wrong password, Bluetooth scanning, flash storage, RTC alarm and timer, charger readings, timed light and deep sleep, and the I2C devices.
 
-Not verified: battery power and charging, a microSD card, the Qwiic connector and GPIO headers, the BOOT button and dimming.
-
 ## Reference material
 
 - [Device wiki page](https://wiki.lilygo.cc/products/t-display-series/t-display-s3-amoled-1.43)
