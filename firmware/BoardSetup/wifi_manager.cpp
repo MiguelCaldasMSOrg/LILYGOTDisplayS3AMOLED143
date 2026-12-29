@@ -277,6 +277,9 @@ namespace wifiManager {
           attempt.onGotAddress();
           break;
         case EventType::disconnected:
+          if (attempt.active()) {
+            Serial.printf("Wi-Fi disconnected while joining, reason %d\n", event.reason);
+          }
           attempt.onDisconnected(event.reason);
           break;
       }

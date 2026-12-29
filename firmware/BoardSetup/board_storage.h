@@ -21,5 +21,5 @@ namespace storage {
   // Writes, reads back and deletes a small file.
   bool testSd();
   bool testFlash();
-  void listSd(Print &out);
+  bool listSd(Print &out);
 }

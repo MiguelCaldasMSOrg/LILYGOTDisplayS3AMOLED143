@@ -84,14 +84,15 @@ namespace storage {
     return mountFlash() && roundTrip(FFat);
   }
 
-  void listSd(Print &out) {
+  bool listSd(Print &out) {
     if (!sdMounted) {
       out.println("microSD is not mounted");
-      return;
+      return false;
     }
     File root = SD.open("/");
     for (File entry = root.openNextFile(); entry; entry = root.openNextFile()) {
       out.printf("%s%s %llu\n", entry.name(), entry.isDirectory() ? "/" : "", static_cast<unsigned long long>(entry.size()));
     }
+    return true;
   }
 }

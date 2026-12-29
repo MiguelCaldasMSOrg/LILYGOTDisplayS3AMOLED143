@@ -22,7 +22,7 @@ The **Device** button opens a page for each part of the board, and the serial po
 | Bluetooth LE | Battery service, scan for devices | `ble` |
 | USB | Mode and host state; keyboard test in USB-OTG mode | `usb` |
 | Qwiic connector and headers | Qwiic I2C scan, free GPIO list | `qwiic`, `gpio` |
-| Sleep and system | Light and deep sleep, restart, memory, uptime | `sleep`, `restart` |
+| Sleep and system | Light and deep sleep, restart, memory, uptime | `sleep`, `system`, `restart` |
 | BOOT button | Short press: screen on or off. Long press: Device menu | `button` |
 
 The clock is set from network time after each connection. The RESET button restarts the board.
@@ -51,7 +51,11 @@ arduino-cli upload -p COMx --fqbn $fqbn firmware\BoardSetup
 
 Replace `COMx` with the device port. For USB-OTG use `USBMode=default`; for a CO5300 panel without editing the header add `--build-property "compiler.cpp.extra_flags=-DDISPLAY_CO5300=1"`.
 
-The sketch builds for both display controllers and both USB modes, but has not been run on physical hardware.
+## Tested state
+
+The sketch builds for both display controllers and both USB modes. On a board with an SH8601 panel, in Hardware CDC and JTAG mode and powered from USB without a battery, these work: joining and saving a network from the touch screen, rejoining it at start-up, rejecting a wrong password, Bluetooth scanning, flash storage, RTC alarm and timer, charger readings, timed light and deep sleep, and the I2C devices.
+
+Not verified: the CO5300 panel, the USB keyboard, battery power and charging, a microSD card, the Qwiic connector and GPIO headers, the BOOT button, dimming, and touch accuracy near the top and bottom of the screen.
 
 ## Reference material
 

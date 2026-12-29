@@ -1,6 +1,7 @@
 #include "console.h"
 
 #include <Arduino.h>
+#include <esp_system.h>
 
 #include "app.h"
 #include "board_battery.h"
@@ -10,6 +11,7 @@
 #include "board_i2c.h"
 #include "board_pmu.h"
 #include "board_rtc.h"
+#include "board_sleep.h"
 #include "board_storage.h"
 #include "board_touch.h"
 #include "board_usb.h"
@@ -41,7 +43,7 @@ namespace console {
     Serial.println("sd mount|unmount|list|test | flash test|format");
     Serial.println("ble on|off|scan|results");
     Serial.println("usb | usb type <text> | qwiic | gpio read <n> | gpio write <n> 0|1");
-    Serial.println("brightness <15-255> | sleep light|deep [seconds] | restart");
+    Serial.println("brightness <15-255> | sleep light|deep [seconds] | system | restart");
   }
 
   static void wifiCommand(String arguments) {
@@ -51,7 +53,7 @@ namespace console {
     } else if (action == "list") {
       for (const wifiLogic::Network &network: wifiManager::networks()) {
         const char *security = network.security == wifiLogic::Security::open ? "open" : network.security == wifiLogic::Security::password ? "password" : "unsupported";
-        Serial.printf("%4d dBm  %-11s  %s\n", network.rssi, security, network.ssid.c_str());
+        Serial.printf("%4ddBm  %-11s  %s\n", network.rssi, security, network.ssid.c_str());
       }
     } else if (action == "join") {
       String ssid;
@@ -75,7 +77,7 @@ namespace console {
     } else if (action == "forget") {
       app::forgetNetwork();
     } else {
-      Serial.printf("Connected: %s, address %s, %d dBm, saved: %s\n", wifiManager::connected() ? wifiManager::connectedSsid().c_str() : "no", wifiManager::address().c_str(), wifiManager::rssi(), wifiManager::savedSsid().c_str());
+      Serial.printf("Connected: %s, address %s, %ddBm, saved: %s\n", wifiManager::connected() ? wifiManager::connectedSsid().c_str() : "no", wifiManager::address().c_str(), wifiManager::rssi(), wifiManager::savedSsid().c_str());
     }
   }
 
@@ -128,8 +130,8 @@ namespace console {
       pmu::Status status;
       done = pmu::read(status);
       if (done) {
-        Serial.printf("power good %d, USB %d %d mV, system %d mV, battery %d mV\n", status.powerGood, status.usbPresent, status.usbMillivolts, status.systemMillivolts, status.batteryMillivolts);
-        Serial.printf("charge: %s (%d mA), enabled %d, battery switch off %d, OTG %d, faults 0x%02x, battery fitted %d\n", pmu::chargeName(status.charge), status.chargeMilliamps, status.chargingEnabled, status.batterySwitchOff, status.otgEnabled, status.faults, settings::batteryFitted());
+        Serial.printf("power good %d, USB %d %dmV, system %dmV, battery %dmV\n", status.powerGood, status.usbPresent, status.usbMillivolts, status.systemMillivolts, status.batteryMillivolts);
+        Serial.printf("charge: %s (%dmA), enabled %d, battery switch off %d, OTG %d, faults 0x%02x, battery fitted %d\n", pmu::chargeName(status.charge), status.chargeMilliamps, status.chargingEnabled, status.batterySwitchOff, status.otgEnabled, status.faults, settings::batteryFitted());
       }
     }
     Serial.println(done ? "OK" : "Failed (power off and OTG need USB unplugged)");
@@ -146,7 +148,7 @@ namespace console {
     } else if (action == "test") {
       done = storage::testSd();
     } else {
-      storage::listSd(Serial);
+      done = storage::listSd(Serial);
     }
     Serial.println(done ? "OK" : "Failed");
   }
@@ -188,15 +190,19 @@ namespace console {
       pmuCommand(arguments);
     } else if (command == "battery") {
       int millivolts = battery::millivolts();
-      Serial.printf("%d mV, about %d%%\n", millivolts, timeUtil::batteryPercent(millivolts));
+      if (settings::batteryFitted()) {
+        Serial.printf("%dmV, about %d%%\n", millivolts, timeUtil::batteryPercent(millivolts));
+      } else {
+        Serial.printf("No battery fitted, %dmV\n", millivolts);
+      }
     } else if (command == "button") {
       Serial.println(buttons::pressed() ? "BOOT pressed" : "BOOT released");
     } else if (command == "touch") {
       touchPanel::Point point;
       if (touchPanel::read(point)) {
-        Serial.printf("x %d, y %d, gesture %s\n", point.x, point.y, touchPanel::gesture());
+        Serial.printf("x %d, y %d, gesture %s, chip 0x%02x\n", point.x, point.y, touchPanel::gesture(), touchPanel::deviceId());
       } else {
-        Serial.printf("No finger, gesture %s\n", touchPanel::gesture());
+        Serial.printf("No finger, gesture %s, chip 0x%02x\n", touchPanel::gesture(), touchPanel::deviceId());
       }
     } else if (command == "i2c") {
       for (uint8_t address = 0x08; address < 0x78; address++) {
@@ -227,6 +233,8 @@ namespace console {
       } else {
         app::lightSleep(arguments.toInt());
       }
+    } else if (command == "system") {
+      Serial.printf("up %lus, reset reason %d, woken by %s, heap %uKB, PSRAM %uKB free\n", static_cast<unsigned long>(millis() / 1000), static_cast<int>(esp_reset_reason()), power::wakeReason(), static_cast<unsigned>(ESP.getFreeHeap() / 1024), static_cast<unsigned>(ESP.getFreePsram() / 1024));
     } else if (command == "restart") {
       ESP.restart();
     } else {

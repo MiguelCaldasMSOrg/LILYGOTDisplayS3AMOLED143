@@ -93,6 +93,11 @@ namespace ui {
     return object;
   }
 
+  // Touches near the top or bottom of the round panel land less accurately, so these buttons take taps just outside them.
+  static void edgeButton(lv_obj_t *object, int margin) {
+    lv_obj_set_ext_click_area(object, margin);
+  }
+
   static void forgetWidgets() {
     passwordLabel = nullptr;
     passwordStatus = nullptr;
@@ -243,8 +248,8 @@ namespace ui {
       signalIcon(row, 302, 18, wifiLogic::signalBars(network.rssi));
     }
 
-    button(screen, LV_SYMBOL_REFRESH " Scan", 113, 378, 116, 52, colorAccent, onScanClicked);
-    button(screen, LV_SYMBOL_SETTINGS " Device", 237, 378, 116, 52, colorKey, onDeviceClicked);
+    edgeButton(button(screen, LV_SYMBOL_REFRESH " Scan", 109, 378, 112, 52, colorAccent, onScanClicked), 12);
+    edgeButton(button(screen, LV_SYMBOL_SETTINGS " Device", 245, 378, 112, 52, colorKey, onDeviceClicked), 12);
     load(screen);
   }
 
@@ -324,7 +329,7 @@ namespace ui {
         button(picker, std::string(1, group[index]), x, y, 150, 90, colorKey, onPickerKey, group[index], &lv_font_montserrat_32);
       }
     }
-    button(picker, LV_SYMBOL_CLOSE, 173, 344, 120, 56, colorCard, onPickerClose);
+    edgeButton(button(picker, LV_SYMBOL_CLOSE, 173, 344, 120, 56, colorCard, onPickerClose), 12);
   }
 
   static void onGroupKey(lv_event_t *event) {
@@ -419,8 +424,8 @@ namespace ui {
     eyeLabel = lv_obj_get_child(eye, 0);
     passwordStatus = singleLine(screen, "", &lv_font_montserrat_16, colorMuted, 83, 109, 300);
     createKeys(screen);
-    button(screen, "Cancel", 128, 388, 100, 48, colorCard, onCancelClicked);
-    button(screen, "Join", 238, 388, 100, 48, colorAccent, onJoinClicked);
+    edgeButton(button(screen, "Cancel", 118, 388, 105, 48, colorCard, onCancelClicked), 10);
+    edgeButton(button(screen, "Join", 243, 388, 105, 48, colorAccent, onJoinClicked), 10);
     refreshPassword();
     load(screen);
   }
@@ -455,7 +460,7 @@ namespace ui {
     signalLabel = singleLine(screen, "", &lv_font_montserrat_20, colorMuted, 63, 238, 340);
     button(screen, "Networks", 103, 300, 126, 56, colorAccent, onNetworksClicked);
     button(screen, LV_SYMBOL_SETTINGS " Device", 237, 300, 126, 56, colorKey, onDeviceClicked);
-    button(screen, "Forget", 163, 372, 140, 48, colorCard, onForgetClicked);
+    edgeButton(button(screen, "Forget", 163, 372, 140, 52, colorCard, onForgetClicked), 12);
     load(screen);
     setConnectionDetail(address, rssi);
   }
@@ -494,7 +499,7 @@ namespace ui {
       int y = 96 + static_cast<int>(index / 2) * 76;
       button(screen, items[index], x, y, 158, 68, colorKey, onMenuClicked, static_cast<intptr_t>(index));
     }
-    button(screen, LV_SYMBOL_LEFT " Back", 163, 404, 140, 40, colorCard, onBackClicked);
+    edgeButton(button(screen, LV_SYMBOL_LEFT " Back", 163, 398, 140, 46, colorCard, onBackClicked), 10);
     load(screen);
   }
 
@@ -516,7 +521,7 @@ namespace ui {
 
   void showPage(const Page &page) {
     lv_obj_t *screen = newScreen();
-    button(screen, LV_SYMBOL_LEFT " Back", 173, 18, 120, 44, colorCard, onBackClicked);
+    edgeButton(button(screen, LV_SYMBOL_LEFT " Back", 163, 14, 140, 52, colorCard, onBackClicked), 24);
     pageTitle = singleLine(screen, page.title, &lv_font_montserrat_24, colorText, 83, 70, 300);
     lv_obj_t *container = lv_obj_create(screen);
     lv_obj_remove_style_all(container);

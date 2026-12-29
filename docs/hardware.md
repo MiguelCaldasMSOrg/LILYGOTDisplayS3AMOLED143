@@ -50,6 +50,8 @@ GPIO 1, 2, 3, 5, 18, 21, 42, 45, 46, 47 and 48 are otherwise unused. GPIO 3, 45 
 - **Interrupt line.** The schematic draws diodes D8 (touch) and D0 (RTC) with their anodes at the interrupt sources and cathodes at GPIO9. As drawn, neither source can pull GPIO9 low. Vendor examples use GPIO9 as an interrupt anyway; verify on hardware before relying on it, especially for wake-up.
 - **Touch reset.** The FT3168 reset line is an RC circuit with no GPIO, so firmware cannot recover the controller from hibernation without a power cycle.
 - **Charger signals.** The SY6970 interrupt, status, D+, D- and power-on pins are not connected, so charger state is read over I2C only. The OTG pin is pulled high; the boost converter is controlled by the `OTG_CONFIG` register bit.
-- **Display variant.** Boards may carry an SH8601 or a CO5300 controller. The CO5300 panel needs a column offset of 6.
+- **Display variant.** Boards may carry an SH8601 or a CO5300 controller. The CO5300 panel needs a column offset of 6. Reading register `0xDA` over QSPI returns `0x86` on an SH8601 panel; Waveshare's code for the same controllers treats `0xFF` as CO5300.
+- **Touch start-up.** After the display power is switched on, the FT3168 ID register `0xA0` reads `0` for a moment before it reads `0x03`.
+- **USB serial and sleep.** Light and deep sleep disconnect the USB serial port. The sketch re-enumerates it after light sleep, and Windows can reset the board when it first opens a re-enumerated port.
 - **Vendor SD pin table.** The LILYGO README lists SD CS as IO4. The schematic and vendor `pin_config.h` show IO38; IO4 is the battery voltage input.
 - **Vendor `pin_config.h`.** The copy used by the examples selects the 1.75" panel (`H0175Y003AM`) by default. Select a `DO0143...` definition for this board.

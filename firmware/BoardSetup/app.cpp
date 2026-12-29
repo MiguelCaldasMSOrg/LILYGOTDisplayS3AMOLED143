@@ -66,6 +66,7 @@ namespace app {
   static String storageResult;
   static String qwiicResult = "not scanned";
   static const char *lastGesture = "none";
+  static bool gesturesOn = false;
 
   static void showPage(PageId id);
   static void goHome();
@@ -148,6 +149,7 @@ namespace app {
       default:
         break;
     }
+    Serial.printf("Join of %s failed: %s\n", targetSsid.c_str(), reason);
     ui::showFailure(targetSsid.c_str(), reason, hint);
   }
 
@@ -568,7 +570,6 @@ namespace app {
     buttons::begin();
     pmu::begin(settings::batteryFitted());
     rtcClock::begin();
-    touchPanel::begin();
     storage::mountSd();
     storage::mountFlash();
     boardUsb::begin();
@@ -577,6 +578,8 @@ namespace app {
     if (!boardDisplay::begin()) {
       Serial.println("Display initialization failed; the serial console still works");
     }
+    // After the display, which powers the touch controller.
+    touchPanel::begin();
     // Started even without a panel, because the screens need LVGL; drawing is then skipped.
     if (!lvglPort::begin(acceptTouch)) {
       Serial.println("No memory for the display buffer");
@@ -675,6 +678,7 @@ namespace app {
       if (wifiManager::phase() == wifiLogic::Phase::connected) {
         syncClock();
         showConnected();
+        Serial.printf("Joined %s, address %s, %s\n", targetSsid.c_str(), wifiManager::address().c_str(), wifiManager::savedSsid() == targetSsid ? "saved" : "not saved");
         if (targetSave) {
           ui::showNotice(wifiManager::savedSsid() == targetSsid ? "Network saved" : "Connected, but not saved");
         }
@@ -686,7 +690,12 @@ namespace app {
     updateIdle();
     updateClockSync();
     uint32_t now = millis();
-    if (view == View::page && page == PageId::touchTest && now - lastTouchRefresh >= 100) {
+    bool wantGestures = view == View::page && page == PageId::touchTest;
+    if (wantGestures != gesturesOn) {
+      gesturesOn = wantGestures;
+      touchPanel::setGestureMode(wantGestures);
+    }
+    if (wantGestures && now - lastTouchRefresh >= 100) {
       lastTouchRefresh = now;
       refreshPage();
     }
