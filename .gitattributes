@@ -1,0 +1,6 @@
+# Third-party files are stored byte for byte.
+examples/untested/** -text
+docs/lilygo/** -text
+docs/mechanical/** -text
+docs/schematic/** -text
+tools/vendor-local-files.json text eol=lf

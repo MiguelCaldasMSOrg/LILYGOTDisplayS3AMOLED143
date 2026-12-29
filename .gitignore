@@ -1,1 +1,12 @@
 .arduino-build/
+
+# Third-party files that may not be redistributed; see tools/fetch-vendor-files.ps1
+/docs/vendor/
+/examples/untested/Original_Test/
+/examples/untested/debug/High_Intensity_Test/
+/examples/untested/Dragon_ball_radar/src/image/
+/examples/untested/debug/Lvgl_LasVegas_Mega_Sphere_GIF/LasVegas_Mega_Sphere.c
+/examples/untested/esp-idf/main/examples/screen_touch_lvgl_9/image_rgb565_16bit_473x467px.h
+Material_16Bit_466x466px.h
+christmas_tree_material_16bit_466x466px.h
+dragon_ball_material_16bit_466x466px.h

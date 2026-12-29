@@ -1,0 +1,162 @@
+[
+  {
+    "path": "docs/vendor/datasheets/ESP32-S3_datasheet.pdf",
+    "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf",
+    "sha256": "2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f"
+  },
+  {
+    "path": "docs/vendor/datasheets/W25Q128JV_flash.pdf",
+    "url": "https://www.winbond.com/resource-files/W25Q128JV%20RevI%2008232021%20Plus.pdf",
+    "sha256": "c565fe744cf6f6d97e7aa510402e0d974b8d1c56bcadca78ed8d70304a95a03b"
+  },
+  {
+    "path": "docs/vendor/datasheets/SH8601Z_display_controller.pdf",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/information/SH8601Z.pdf",
+    "sha256": "2831dc9730e8daeabd6eac0871080afc988ffd5725962421b7c21cf6972d7628"
+  },
+  {
+    "path": "docs/vendor/datasheets/CO5300_display_controller.pdf",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/information/CO5300_V0.01.pdf",
+    "sha256": "2ad0461aec31aa046e2661f52f43e9c36b36218c58c53f07217c73bef7d710c6"
+  },
+  {
+    "path": "docs/vendor/datasheets/DO0143FMST10_panel.pdf",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/information/DO0143FMST10-DWO.pdf",
+    "sha256": "b98a17f7bcc8da1367d68a9dca2ce58ee7f23ceac3182ae1d5b2983f11c44ee2"
+  },
+  {
+    "path": "docs/vendor/datasheets/FT3168_touch.pdf",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/information/FT3168.pdf",
+    "sha256": "b8c6079df7e94a539629f6dfaf2686899a29b030d15a76f4a5983dcf84f8685b"
+  },
+  {
+    "path": "docs/vendor/datasheets/PCF8563_rtc_NXP.pdf",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/information/PCF8563.pdf",
+    "sha256": "18cc12a1853557e2d3ea91cfcfafcb5a0752e25ec5a112b69f4f46965cfbd5f2"
+  },
+  {
+    "path": "docs/vendor/datasheets/PCF8563_rtc_board_part.pdf",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/information/C5795601_%E5%AE%9E%E6%97%B6%E6%97%B6%E9%92%9FRTC_PCF8563_%E8%A7%84%E6%A0%BC%E4%B9%A6_WJ490310.pdf",
+    "sha256": "66fd7ba7e3b8dabd6e8ef8f996430fd96edf064c98e073ef93992bbbf83a16c4"
+  },
+  {
+    "path": "docs/vendor/datasheets/SY6970_charger.pdf",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/information/AN_SY6970.pdf",
+    "sha256": "95e9bf27d96376ead60e454e448fa1593621bbbe316b4cf1c21c9e585f6ac74d"
+  },
+  {
+    "path": "docs/vendor/datasheets/SY6970_evaluation_board.pdf",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/information/EVB_SY6970.pdf",
+    "sha256": "ee248957ff75adb8176c8676bbd74e7324ba809ba8b9cee49d18f06e1545381b"
+  },
+  {
+    "path": "docs/vendor/datasheets/SY8089_regulator.pdf",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/400ca014d7a690f5be0127468f87fcc6.pdf",
+    "sha256": "be137413d9493bb799c498ccd012cea440803d5302202cebe6d7cdcc0f7b7c5d"
+  },
+  {
+    "path": "docs/vendor/wiki/index.md",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/documentation/819a97f19055835d06b4e6589bc3f3b77c853973/en/products/t-display-series/t-display-s3-amoled-1.43/index.md",
+    "sha256": "19e803f744f5d9823525bf585d9b61a432385132141a42252bada55a2c70a710"
+  },
+  {
+    "path": "docs/vendor/wiki/quick-start.md",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/documentation/819a97f19055835d06b4e6589bc3f3b77c853973/en/products/t-display-series/t-display-s3-amoled-1.43/quick-start.md",
+    "sha256": "26f5cab37905dad046453d5dd5318b4da1e809ee41c5fe551cac2f1d70f2fec2"
+  },
+  {
+    "path": "docs/vendor/wiki/t-display-s3-amoled-1.43-1.jpg",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/documentation/819a97f19055835d06b4e6589bc3f3b77c853973/public/products/t-display-series/t-display-s3-amoled-1.43/index/image/t-display-s3-amoled-1.43-1.jpg",
+    "sha256": "25958f54e0ca78f584eabc799805fc7ca5c0341cefdad86d4dc354569e5b7e76"
+  },
+  {
+    "path": "docs/vendor/wiki/t-display-s3-amoled-1.43-2.jpg",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/documentation/819a97f19055835d06b4e6589bc3f3b77c853973/public/products/t-display-series/t-display-s3-amoled-1.43/index/image/t-display-s3-amoled-1.43-2.jpg",
+    "sha256": "00414776c535ffff2b67bf89736f7f22697969d8b6d39ac701437f4431d7f85d"
+  },
+  {
+    "path": "docs/vendor/wiki/t-display-s3-amoled-1.43-en.jpg",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/documentation/819a97f19055835d06b4e6589bc3f3b77c853973/public/products/t-display-series/t-display-s3-amoled-1.43/index/image/t-display-s3-amoled-1.43-en.jpg",
+    "sha256": "ede4c6cf0a54c3595941a26c06fe7fbb7d9bf40ddf749317408cb9eb947f4184"
+  },
+  {
+    "path": "docs/vendor/wiki/t-display-s3-amoled-1.43-info-en.jpg",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/documentation/819a97f19055835d06b4e6589bc3f3b77c853973/public/products/t-display-series/t-display-s3-amoled-1.43/index/image/t-display-s3-amoled-1.43-info-en.jpg",
+    "sha256": "9ffdfa953330d3aa44e3cdcfce89bbe91ca0344de3befcf19ece75722364eded"
+  },
+  {
+    "path": "examples/untested/Dragon_ball_radar/src/image/_biaopan_466x466.c",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/examples/Dragon_ball_radar/src/image/_biaopan_466x466.c",
+    "sha256": "1fb3e8fb2111bb31faba9a6ec45bc3a3714acb2cb535f738d1d8abed88303e96"
+  },
+  {
+    "path": "examples/untested/Dragon_ball_radar/src/image/_scan2_alpha_116x200.c",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/examples/Dragon_ball_radar/src/image/_scan2_alpha_116x200.c",
+    "sha256": "1d73563f1319a804e6294022a208262fe44012b0d09ac8a7139431e09bfe4013"
+  },
+  {
+    "path": "examples/untested/Dragon_ball_radar/src/image/_wujiaoxin2_alpha_20x20.c",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/examples/Dragon_ball_radar/src/image/_wujiaoxin2_alpha_20x20.c",
+    "sha256": "43efa2ffb7fa128c4cded5545d2fe45d6476fee81106af2525456e6e978f2e2d"
+  },
+  {
+    "path": "examples/untested/GFX_FT3168_Image/Material_16Bit_466x466px.h",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/examples/GFX_FT3168_Image/Material_16Bit_466x466px.h",
+    "sha256": "a3440781d1eeac9dd0d1c1940d48bae10b6a220295f1ab9a8d97014237591599"
+  },
+  {
+    "path": "examples/untested/Original_Test/Material_16Bit_466x466px.h",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/examples/Original_Test/Material_16Bit_466x466px.h",
+    "sha256": "69c99dae00757808022b9abf0b8f6f7ab1d1598bc905752144abe73c981a3d62"
+  },
+  {
+    "path": "examples/untested/Original_Test/Original_Test.ino",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/examples/Original_Test/Original_Test.ino",
+    "sha256": "90eeb542bf91d134bf4c6d98675edde7ab3ba615979dee1003a90b2e8937931d"
+  },
+  {
+    "path": "examples/untested/debug/GFX_CST9217_Image/Material_16Bit_466x466px.h",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/debug/examples/GFX_CST9217_Image/Material_16Bit_466x466px.h",
+    "sha256": "2de8fcdf860a88441f4a20146da892bb90871e031919fa0c45707dac9ac07086"
+  },
+  {
+    "path": "examples/untested/debug/GFX_CST9217_Image_Lvgl_benchmark/Material_16Bit_466x466px.h",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/debug/examples/GFX_CST9217_Image_Lvgl_benchmark/Material_16Bit_466x466px.h",
+    "sha256": "7f479a03def7614d44f4e5aac7917f38feb2803b670d4e461b1a031bdb49a851"
+  },
+  {
+    "path": "examples/untested/debug/High_Intensity_Test/High_Intensity_Test.ino",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/debug/examples/High_Intensity_Test/High_Intensity_Test.cpp",
+    "sha256": "77a5a952d45f55b89f9e5f938bf3773719edeabc834be525ac2370401b9d40d1"
+  },
+  {
+    "path": "examples/untested/debug/Lvgl_LasVegas_Mega_Sphere_GIF/LasVegas_Mega_Sphere.c",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/debug/examples/Lvgl_LasVegas_Mega_Sphere_GIF/LasVegas_Mega_Sphere.c",
+    "sha256": "6a44a492657fd08c0e68e74830d0e6c1c990ed20bdc579cc6817a23afc54e0d6"
+  },
+  {
+    "path": "examples/untested/debug/gfx_christmas_tree_image/christmas_tree_material_16bit_466x466px.h",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/debug/examples/gfx_christmas_tree_image/christmas_tree_material_16bit_466x466px.h",
+    "sha256": "ff485ee5fee32d7d1a5461838036bcf838d4b83f6469b7335a817dbfa401bb20"
+  },
+  {
+    "path": "examples/untested/debug/gfx_dragon_ball_image/dragon_ball_material_16bit_466x466px.h",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/debug/examples/gfx_dragon_ball_image/dragon_ball_material_16bit_466x466px.h",
+    "sha256": "d182147f2d372dca5937028bfdb5eadd50fa1cbf711d211098a2aadb513ef259"
+  },
+  {
+    "path": "examples/untested/esp-idf/main/examples/screen_touch_lvgl_9/image_rgb565_16bit_473x467px.h",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/main/examples/screen_touch_lvgl_9/image_rgb565_16bit_473x467px.h",
+    "sha256": "513474fc39dae385e8626269a0ed9fef3db9e542a67c4e46f66b8e88f848c4dc"
+  },
+  {
+    "path": "examples/untested/Original_Test/pin_config.h",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/libraries/Mylibrary/pin_config.h",
+    "sha256": "cb2ff9e1fce40cf6539aba4dd97ab774b5d9cd95d802fe43123df31574b873d3"
+  },
+  {
+    "path": "examples/untested/debug/High_Intensity_Test/pin_config.h",
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/87aabe888eea6a7c0f95ce1991ca75fa98c2a172/libraries/Mylibrary/pin_config.h",
+    "sha256": "cb2ff9e1fce40cf6539aba4dd97ab774b5d9cd95d802fe43123df31574b873d3"
+  }
+]

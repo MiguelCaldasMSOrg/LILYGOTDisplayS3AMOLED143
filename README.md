@@ -29,6 +29,13 @@ arduino-cli upload -p COMx --fqbn "esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,U
 
 Replace `COMx` with the device port. The sketch has not been verified on physical hardware.
 
+## Reference material
+
+- [Device wiki page](https://wiki.lilygo.cc/products/t-display-series/t-display-s3-amoled-1.43)
+- [Hardware notes](docs/hardware.md): pin map, connectors and caveats
+- [Documents](docs/README.md): schematic, 3D models and datasheets, with sources and terms
+- [Manufacturer examples](examples/untested/README.md), untested
+
 ## License
 
-This project is released under [The Unlicense](LICENSE). Dependencies have their own licenses.
+This project is released under [The Unlicense](LICENSE). Dependencies, the third-party documents, models and images in `docs`, and the code in `examples` are not covered by it; they keep their own terms.
