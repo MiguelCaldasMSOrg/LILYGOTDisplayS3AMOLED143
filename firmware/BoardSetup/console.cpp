@@ -42,7 +42,7 @@ namespace console {
     Serial.println("battery | button | touch | touch gestures on|off | i2c");
     Serial.println("sd mount|unmount|list|test | flash test|format");
     Serial.println("ble on|off|scan|results");
-    Serial.println("usb | usb type <text> | qwiic | gpio read <n> | gpio write <n> 0|1");
+    Serial.println("usb | qwiic | gpio read <n> | gpio write <n> 0|1");
     Serial.println("brightness <15-255> | sleep light|deep [seconds] | system | restart");
   }
 
@@ -218,11 +218,7 @@ namespace console {
     } else if (command == "ble") {
       bleCommand(arguments);
     } else if (command == "usb") {
-      if (take(arguments) == "type") {
-        Serial.println(boardUsb::type(arguments) ? "OK" : "Needs the USB-OTG (TinyUSB) mode and a host");
-      } else {
-        Serial.printf("USB mode %s, host %s\n", boardUsb::modeName(), boardUsb::hostConnected() ? "attached" : "not attached");
-      }
+      Serial.println(boardUsb::hostConnected() ? "USB host attached" : "USB host not attached");
     } else if (command == "qwiic") {
       Serial.println(expansion::scanQwiic());
     } else if (command == "gpio") {

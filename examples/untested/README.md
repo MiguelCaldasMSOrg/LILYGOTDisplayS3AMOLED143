@@ -15,7 +15,7 @@ This code is **not** covered by [The Unlicense](../../LICENSE) of this project.
 
 ## Before building
 
-- Folders and main files are named so that Arduino IDE opens them. Each folder that needs `pin_config.h` has a copy of the vendor file, which selects the 1.75" panel (`H0175Y003AM`). Edit it to select `DO0143FAT01` (SH8601) or `DO0143FMST10` (CO5300) for the 1.43" board.
+- Folders and main files are named so that Arduino IDE opens them. Each folder that needs `pin_config.h` has a copy of the vendor file, which selects the 1.75" panel (`H0175Y003AM`). Edit it to select `DO0143FAT01` (SH8601) for the 1.43" board.
 - LILYGO builds against the libraries in the `libraries` folder of its repository: Arduino_DriveBus 1.1.16, Arduino_GFX 1.3.7, JPEGDEC 1.2.8, lvgl 8.3.5 and SensorLib (2024-09-07). Newer versions may not compile.
 - Image data headers and two sketches are not committed (see below). Download them with `powershell -ExecutionPolicy Bypass -File tools\fetch-vendor-files.ps1` from the repository root.
 

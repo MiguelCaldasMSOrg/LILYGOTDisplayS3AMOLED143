@@ -7,11 +7,7 @@
 
 namespace boardDisplay {
   static Arduino_ESP32QSPI bus(pins::displayCs, pins::displayClock, pins::displayD0, pins::displayD1, pins::displayD2, pins::displayD3);
-#if DISPLAY_CO5300
-  static Arduino_CO5300 panel(&bus, pins::displayReset, 0, screenSize, screenSize, 6, 0, 0, 0);
-#else
   static Arduino_SH8601 panel(&bus, pins::displayReset, 0, screenSize, screenSize);
-#endif
   static bool ready = false;
   static bool powered = false;
   static uint8_t brightness = 200;
@@ -59,9 +55,5 @@ namespace boardDisplay {
 
   bool isOn() {
     return powered;
-  }
-
-  const char *controllerName() {
-    return DISPLAY_CO5300 ? "CO5300" : "SH8601";
   }
 }

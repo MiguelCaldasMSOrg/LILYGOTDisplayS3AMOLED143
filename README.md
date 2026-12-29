@@ -1,6 +1,6 @@
 # LILYGO T-Display S3 AMOLED 1.43
 
-Arduino sketch for the [LILYGO T-Display S3 AMOLED 1.43](https://wiki.lilygo.cc/products/t-display-series/t-display-s3-amoled-1.43), an ESP32-S3 board with a 466×466 AMOLED display, capacitive touch, battery management, RTC, microSD slot, and Qwiic/STEMMA QT connector.
+Arduino sketch for the [LILYGO T-Display S3 AMOLED 1.43](https://wiki.lilygo.cc/products/t-display-series/t-display-s3-amoled-1.43), an ESP32-S3 board with a 466×466 SH8601 AMOLED display, capacitive touch, battery management, RTC, microSD slot, and Qwiic/STEMMA QT connector.
 
 ## Wi-Fi setup
 
@@ -20,7 +20,7 @@ The **Device** button opens a page for each part of the board, and the serial po
 | Charger and battery | Voltages, charge state, charging on or off, battery fitted, 5V output, power off | `pmu`, `battery` |
 | microSD and flash storage | Mount, read/write test, format flash | `sd`, `flash` |
 | Bluetooth LE | Battery service, scan for devices | `ble` |
-| USB | Mode and host state; keyboard test in USB-OTG mode | `usb` |
+| USB | Serial console and flashing; host state | `usb` |
 | Qwiic connector and headers | Qwiic I2C scan, free GPIO list | `qwiic`, `gpio` |
 | Sleep and system | Light and deep sleep, restart, memory, uptime | `sleep`, `system`, `restart` |
 | BOOT button | Short press: screen on or off. Long press: Device menu | `button` |
@@ -39,9 +39,9 @@ Install:
 - GFX Library for Arduino 1.7.0
 - lvgl 9.3.0
 
-LVGL is configured by `firmware\BoardSetup\build_opt.h`; no `lv_conf.h` is needed. The display controller is SH8601 by default; for a CO5300 panel set `DISPLAY_CO5300` to `1` in `firmware\BoardSetup\board_display.h`.
+LVGL is configured by `firmware\BoardSetup\build_opt.h`; no `lv_conf.h` is needed.
 
-In Arduino IDE open `firmware\BoardSetup\BoardSetup.ino`, select **ESP32S3 Dev Module** with 16MB flash, OPI PSRAM, the **16M Flash (3MB APP/9.9MB FATFS)** partition scheme, USB CDC on boot and USB mode **Hardware CDC and JTAG**, then upload. USB mode **USB-OTG (TinyUSB)** enables the USB keyboard test.
+In Arduino IDE open `firmware\BoardSetup\BoardSetup.ino`, select **ESP32S3 Dev Module** with 16MB flash, OPI PSRAM, the **16M Flash (3MB APP/9.9MB FATFS)** partition scheme, USB CDC on boot and USB mode **Hardware CDC and JTAG**, then upload.
 
 With Arduino CLI:
 
@@ -51,13 +51,13 @@ arduino-cli compile --fqbn $fqbn firmware\BoardSetup
 arduino-cli upload -p COMx --fqbn $fqbn firmware\BoardSetup
 ```
 
-Replace `COMx` with the device port. For USB-OTG use `USBMode=default`; for a CO5300 panel without editing the header add `--build-property "compiler.cpp.extra_flags=-DDISPLAY_CO5300=1"`.
+Replace `COMx` with the device port.
 
 ## Tested state
 
-The sketch builds for both display controllers and both USB modes. On a board with an SH8601 panel, in Hardware CDC and JTAG mode and powered from USB without a battery, these work: the touch screen and its buttons, joining and saving a network, rejoining it at start-up, rejecting a wrong password, Bluetooth scanning, flash storage, RTC alarm and timer, charger readings, timed light and deep sleep, and the I2C devices.
+On a board powered from USB without a battery, these work: the touch screen and its buttons, joining and saving a network, rejoining it at start-up, rejecting a wrong password, Bluetooth scanning, flash storage, RTC alarm and timer, charger readings, timed light and deep sleep, and the I2C devices.
 
-Not verified: the CO5300 panel, the USB keyboard, battery power and charging, a microSD card, the Qwiic connector and GPIO headers, the BOOT button and dimming.
+Not verified: battery power and charging, a microSD card, the Qwiic connector and GPIO headers, the BOOT button and dimming.
 
 ## Reference material
 

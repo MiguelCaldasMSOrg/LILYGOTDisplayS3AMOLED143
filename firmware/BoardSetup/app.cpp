@@ -245,14 +245,14 @@ namespace app {
   }
 
   static ui::Page portsPage() {
-    String body = "USB " + String(boardUsb::modeName()) + (boardUsb::hostConnected() ? ", host" : ", no host");
+    String body = boardUsb::hostConnected() ? "USB host attached" : "No USB host";
     body += "\nQwiic (IO43/44): " + qwiicResult;
     body += "\nHeader GPIO 1 2 3 5 18\n21 42 45 46 47 48";
-    return {"Ports", body.c_str(), {"Scan Qwiic", boardUsb::keyboardAvailable() ? "Type test" : ""}};
+    return {"Ports", body.c_str(), {"Scan Qwiic"}};
   }
 
   static ui::Page displayPage() {
-    String body = String(boardDisplay::controllerName()) + " 466 x 466\nBrightness " + String(brightness * 100 / 255) + "%\nDims after 1min\nTurns off after 5min";
+    String body = "SH8601 466 x 466\nBrightness " + String(brightness * 100 / 255) + "%\nDims after 1min\nTurns off after 5min";
     return {"Display", body.c_str(), {"Dimmer", "Brighter"}};
   }
 
@@ -394,14 +394,6 @@ namespace app {
     }
   }
 
-  static void portsButton(int button) {
-    if (button == 0) {
-      qwiicResult = expansion::scanQwiic();
-    } else if (!boardUsb::type("Hello from T-Display S3 AMOLED\n")) {
-      ui::showNotice("No USB host");
-    }
-  }
-
   static void systemButton(int button) {
     if (button == 0) {
       lightSleep(0);
@@ -504,7 +496,7 @@ namespace app {
             bluetoothButton(button);
             break;
           case PageId::ports:
-            portsButton(button);
+            qwiicResult = expansion::scanQwiic();
             break;
           case PageId::display:
             app::setBrightness(static_cast<uint8_t>(constrain(brightness + (button == 0 ? -40 : 40), 15, 255)));
@@ -543,7 +535,6 @@ namespace app {
     rtcClock::begin();
     storage::mountSd();
     storage::mountFlash();
-    boardUsb::begin();
     brightness = settings::brightness();
     boardDisplay::setBrightness(brightness);
     if (!boardDisplay::begin()) {

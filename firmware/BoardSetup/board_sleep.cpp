@@ -30,7 +30,7 @@ namespace power {
     esp_light_sleep_start();
     gpio_wakeup_disable(bootPin);
     esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_ALL);
-#if ARDUINO_USB_MODE && ARDUINO_USB_CDC_ON_BOOT
+#if ARDUINO_USB_CDC_ON_BOOT
     // The serial port stops sending after sleep until the computer enumerates it again.
     Serial.end();
     delay(100);

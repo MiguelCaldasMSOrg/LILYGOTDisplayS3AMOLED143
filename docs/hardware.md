@@ -1,6 +1,6 @@
 # Hardware notes
 
-Summary of the board as drawn in the [V1.0 schematic](schematic/T-Display-S3-AMOLED-1.43-1.75_V1.0.pdf). Nothing here has been measured on a physical board.
+Summary of the board as drawn in the [V1.0 schematic](schematic/T-Display-S3-AMOLED-1.43-1.75_V1.0.pdf), with caveats from documents and from testing one board.
 
 ## Parts
 
@@ -9,7 +9,7 @@ Summary of the board as drawn in the [V1.0 schematic](schematic/T-Display-S3-AMO
 | ESP32-S3R8 | Microcontroller, 2.4GHz Wi-Fi, Bluetooth LE, 8MB octal PSRAM | |
 | W25Q128 | 16MB flash | Flash bus |
 | SY8089 | 3.3V regulator | |
-| SH8601 or CO5300 | 466 × 466 round AMOLED, 1.43" | QSPI |
+| SH8601 | 466 × 466 round AMOLED, 1.43" | QSPI |
 | FT3168 | Capacitive touch | I2C `0x38` |
 | PCF8563 | Real-time clock with rechargeable backup cell | I2C `0x51` |
 | SY6970 | Li-ion charger, power path, 5V boost | I2C `0x6A` |
@@ -50,7 +50,7 @@ GPIO 1, 2, 3, 5, 18, 21, 42, 45, 46, 47 and 48 are otherwise unused. GPIO 3, 45 
 - **Interrupt line.** The schematic draws diodes D8 (touch) and D0 (RTC) with their anodes at the interrupt sources and cathodes at GPIO9. As drawn, neither source can pull GPIO9 low. Vendor examples use GPIO9 as an interrupt anyway; verify on hardware before relying on it, especially for wake-up.
 - **Touch reset.** The FT3168 reset line is an RC circuit with no GPIO, so firmware cannot recover the controller from hibernation without a power cycle.
 - **Charger signals.** The SY6970 interrupt, status, D+, D- and power-on pins are not connected, so charger state is read over I2C only. The OTG pin is pulled high; the boost converter is controlled by the `OTG_CONFIG` register bit.
-- **Display variant.** Boards may carry an SH8601 or a CO5300 controller. The CO5300 panel needs a column offset of 6. Reading register `0xDA` over QSPI returns `0x86` on an SH8601 panel; Waveshare's code for the same controllers treats `0xFF` as CO5300.
+- **Display ID.** Reading register `0xDA` over QSPI returns `0x86`.
 - **Display clock.** The SH8601 datasheet allows QSPI writes up to 50MHz. LILYGO's examples use 80MHz; the firmware uses 40MHz after one board showed stray pixels at 80MHz.
 - **Touch start-up.** After the display power is switched on, the FT3168 ID register `0xA0` reads `0` for a moment before it reads `0x03`.
 - **Touch coordinates.** The FT3168 reports `1` to `466` on each axis, limited to a circle of radius 233 around `233, 233`. On one SH8601 board it reported positions about 1.19 times further from the centre than the finger, so the firmware scales them back, and a finger further out than about 196 pixels reads as 196.
