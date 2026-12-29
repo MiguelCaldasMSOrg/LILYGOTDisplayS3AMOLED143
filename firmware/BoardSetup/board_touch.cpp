@@ -14,14 +14,10 @@ namespace touchPanel {
 
   static uint8_t id = 0;
 
-  static int toScreen(int raw, int rawCentre) {
-    if (raw <= 1) {
-      return touchRimLow;
-    }
-    if (raw >= screenSize - 1) {
-      return touchRimHigh;
-    }
-    return constrain(screenSize / 2 + (raw - rawCentre) * 100 / touchScalePercent, 0, screenSize - 1);
+  // The controller counts from 1 to 466 and reports positions further from the centre than the finger; screen pixels count from 0 to 465.
+  static int toScreen(int raw) {
+    constexpr int centre = screenSize / 2;
+    return constrain(centre + (raw - 1 - centre) * 100 / touchScalePercent, 0, screenSize - 1);
   }
 
   bool begin() {
@@ -42,8 +38,8 @@ namespace touchPanel {
     }
     point.rawX = x;
     point.rawY = y;
-    point.x = toScreen(x, touchRawCentreX);
-    point.y = toScreen(y, touchRawCentreY);
+    point.x = toScreen(x);
+    point.y = toScreen(y);
     return true;
   }
 

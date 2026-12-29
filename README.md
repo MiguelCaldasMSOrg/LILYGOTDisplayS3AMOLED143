@@ -15,7 +15,7 @@ The **Device** button opens a page for each part of the board, and the serial po
 | Part | Screen | Serial commands |
 |---|---|---|
 | AMOLED display | Brightness; dims after 1 minute idle, off after 5 minutes | `brightness` |
-| Touch | Touch test: position, gesture and a dot where the touch landed | `touch`, `i2c` |
+| Touch | Operates every screen | `touch` (position, gesture and chip ID), `touch gestures on\|off`, `i2c` |
 | Real-time clock | Time with UTC offset, network sync, alarm | `rtc`: read, set, sync, alarm, timer |
 | Charger and battery | Voltages, charge state, charging on or off, battery fitted, 5V output, power off | `pmu`, `battery` |
 | microSD and flash storage | Mount, read/write test, format flash | `sd`, `flash` |
@@ -27,7 +27,7 @@ The **Device** button opens a page for each part of the board, and the serial po
 
 The clock is set from network time after each connection. The RESET button restarts the board.
 
-**Touch calibration:** `firmware\BoardSetup\board_config.h` holds a correction measured on one board, whose controller reports positions about 1.19 times further from the centre than the finger. If taps miss on another board, compare the `touch` command's controller values with where the finger is and adjust it. At the very edge, taps can register a few millimetres inward.
+**Touch coordinates:** the tested board's controller reports positions about 1.19 times further from the centre than the finger, so the sketch scales them back (`touchScalePercent` in `firmware\BoardSetup\board_config.h`). In the outer 3mm or so the controller cannot tell how far out the finger is, and such taps count as about 196 pixels from the centre.
 
 **Running without a battery:** LILYGO warns that the SY6970 output is unstable when the board is powered from 5V with no battery. Set **Battery: no** on the Power page (or `pmu fitted no`) before relying on that; the sketch then disconnects the battery switch and charging whenever USB power is present. The setting is saved.
 

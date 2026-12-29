@@ -39,7 +39,7 @@ namespace console {
     Serial.println("wifi scan | list | join <ssid> [password] | status | forget   (quote an SSID that has spaces)");
     Serial.println("rtc | rtc set YYYY-MM-DD HH:MM:SS (UTC) | rtc sync | rtc alarm HH:MM|off | rtc timer <1-255>");
     Serial.println("pmu | pmu charge on|off | pmu fitted yes|no | pmu otg on|off | pmu off");
-    Serial.println("battery | button | touch | i2c");
+    Serial.println("battery | button | touch | touch gestures on|off | i2c");
     Serial.println("sd mount|unmount|list|test | flash test|format");
     Serial.println("ble on|off|scan|results");
     Serial.println("usb | usb type <text> | qwiic | gpio read <n> | gpio write <n> 0|1");
@@ -197,6 +197,9 @@ namespace console {
       }
     } else if (command == "button") {
       Serial.println(buttons::pressed() ? "BOOT pressed" : "BOOT released");
+    } else if (command == "touch" && arguments.startsWith("gestures ")) {
+      take(arguments);
+      Serial.println(touchPanel::setGestureMode(arguments == "on") ? "OK" : "Touch controller did not answer");
     } else if (command == "touch") {
       touchPanel::Point point;
       if (touchPanel::read(point)) {

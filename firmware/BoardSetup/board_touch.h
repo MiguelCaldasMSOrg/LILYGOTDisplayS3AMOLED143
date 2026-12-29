@@ -15,7 +15,7 @@ namespace touchPanel {
 
   bool begin();
   bool read(Point &point);
-  // Gesture reporting is switched on only for the touch test page, so that taps behave the same everywhere else.
+  // Gesture reporting is off unless switched on from the console.
   bool setGestureMode(bool enabled);
   // Last gesture seen by the controller: "none", "left", "right", "up", "down" or "double tap".
   const char *gesture();

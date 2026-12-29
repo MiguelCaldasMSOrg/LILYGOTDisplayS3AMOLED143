@@ -43,8 +43,6 @@ namespace ui {
   void showPage(const Page &page);
   // Replaces the text and button labels of the page on screen.
   void updatePage(const Page &page);
-  // Puts a dot on the page on screen and leaves it there until the next call.
-  void markTouch(int x, int y);
   // Short notice over the current screen.
   void showNotice(const std::string &text);
 }

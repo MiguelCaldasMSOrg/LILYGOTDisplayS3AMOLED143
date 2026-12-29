@@ -6,6 +6,7 @@
 
 #include "board_config.h"
 #include "board_display.h"
+#include "board_touch.h"
 
 namespace lvglPort {
   static constexpr int bufferLines = 48;
@@ -13,14 +14,26 @@ namespace lvglPort {
   static bool (*accept)() = nullptr;
   static bool down = false;
   static bool ignored = false;
+  // Whether a finger was seen since LVGL last asked, so that a tap during a redraw is not lost.
+  static bool waiting = false;
   static touchPanel::Point lastPoint;
 
   static uint32_t tick() {
     return millis();
   }
 
+  static void sampleTouch() {
+    touchPanel::Point point;
+    if (touchPanel::read(point)) {
+      lastPoint = point;
+      waiting = true;
+    }
+  }
+
   static void flush(lv_display_t *display, const lv_area_t *area, uint8_t *pixels) {
     boardDisplay::draw(area->x1, area->y1, lv_area_get_width(area), lv_area_get_height(area), reinterpret_cast<uint16_t *>(pixels));
+    // A redraw of the whole screen takes about 90ms, so the finger is also looked for between its blocks.
+    sampleTouch();
     lv_display_flush_ready(display);
   }
 
@@ -34,13 +47,13 @@ namespace lvglPort {
   }
 
   static void readTouch(lv_indev_t *device, lv_indev_data_t *data) {
-    touchPanel::Point point;
-    bool pressed = touchPanel::read(point);
+    sampleTouch();
+    bool pressed = waiting;
+    waiting = false;
     if (pressed) {
       if (!down && accept != nullptr && !accept()) {
         ignored = true;
       }
-      lastPoint = point;
     } else {
       ignored = false;
     }
@@ -74,12 +87,5 @@ namespace lvglPort {
 
   void update() {
     lv_timer_handler();
-  }
-
-  bool touching(touchPanel::Point &point) {
-    if (down) {
-      point = lastPoint;
-    }
-    return down;
   }
 }

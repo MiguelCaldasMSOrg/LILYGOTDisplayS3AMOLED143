@@ -2,10 +2,11 @@
 #include <Arduino.h>
 
 #include "app.h"
+#include "board_usb.h"
 #include "console.h"
 
 void setup() {
-  Serial.begin(115200);
+  boardUsb::beginSerial();
   app::begin();
   Serial.println("Ready. Send \"help\" for the console commands.");
 }

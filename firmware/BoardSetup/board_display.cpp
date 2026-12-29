@@ -20,7 +20,8 @@ namespace boardDisplay {
     pinMode(pins::displayEnable, OUTPUT);
     digitalWrite(pins::displayEnable, HIGH);
     delay(20);
-    ready = panel.begin(80000000);
+    // The SH8601 datasheet allows QSPI writes up to 50MHz; 40MHz is the nearest rate below that the ESP32-S3 can make.
+    ready = panel.begin(40000000);
     if (ready) {
       panel.fillScreen(0x0000);
       panel.setBrightness(brightness);

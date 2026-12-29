@@ -6,6 +6,7 @@
 #include <esp_sleep.h>
 
 #include "board_config.h"
+#include "board_usb.h"
 
 namespace power {
   static constexpr gpio_num_t bootPin = static_cast<gpio_num_t>(pins::boot);
@@ -33,7 +34,7 @@ namespace power {
     // The serial port stops sending after sleep until the computer enumerates it again.
     Serial.end();
     delay(100);
-    Serial.begin(115200);
+    boardUsb::beginSerial();
 #endif
   }
 

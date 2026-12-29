@@ -43,8 +43,7 @@ namespace app {
     bluetooth,
     ports,
     display,
-    system,
-    touchTest
+    system
   };
 
   static View view = View::scanning;
@@ -59,14 +58,11 @@ namespace app {
   static volatile bool timeSynced = false;
   static uint32_t lastActivity = 0;
   static uint32_t lastSecond = 0;
-  static uint32_t lastTouchRefresh = 0;
   static uint8_t brightness = 200;
   static bool dimmed = false;
   static int confirmButton = -1;
   static String storageResult;
   static String qwiicResult = "not scanned";
-  static const char *lastGesture = "none";
-  static bool gesturesOn = false;
 
   static void showPage(PageId id);
   static void goHome();
@@ -257,7 +253,7 @@ namespace app {
 
   static ui::Page displayPage() {
     String body = String(boardDisplay::controllerName()) + " 466 x 466\nBrightness " + String(brightness * 100 / 255) + "%\nDims after 1min\nTurns off after 5min";
-    return {"Display", body.c_str(), {"Dimmer", "Brighter", "Touch test"}};
+    return {"Display", body.c_str(), {"Dimmer", "Brighter"}};
   }
 
   static ui::Page systemPage() {
@@ -269,23 +265,6 @@ namespace app {
     body += "PSRAM " + String(ESP.getFreePsram() / 1024) + "KB free\n";
     body += "Up " + String(uptime) + "\nStart: " + power::wakeReason();
     return {"System", body.c_str(), {"Light sleep", "Deep sleep", "Sleep 60s", "Restart"}};
-  }
-
-  static ui::Page touchPage() {
-    touchPanel::Point point;
-    String body;
-    if (lvglPort::touching(point)) {
-      body = "x " + String(point.x) + "  y " + String(point.y);
-      ui::markTouch(point.x, point.y);
-    } else {
-      body = "A dot marks each touch";
-    }
-    const char *gesture = touchPanel::gesture();
-    if (strcmp(gesture, "none") != 0) {
-      lastGesture = gesture;
-    }
-    body += "\nGesture: " + String(lastGesture) + "\nController 0x" + String(touchPanel::deviceId(), HEX);
-    return {"Touch test", body.c_str(), {}};
   }
 
   static ui::Page buildPage(PageId id) {
@@ -302,10 +281,8 @@ namespace app {
         return portsPage();
       case PageId::display:
         return displayPage();
-      case PageId::system:
-        return systemPage();
       default:
-        return touchPage();
+        return systemPage();
     }
   }
 
@@ -530,11 +507,6 @@ namespace app {
             portsButton(button);
             break;
           case PageId::display:
-            if (button == 2) {
-              lastGesture = "none";
-              showPage(PageId::touchTest);
-              return;
-            }
             app::setBrightness(static_cast<uint8_t>(constrain(brightness + (button == 0 ? -40 : 40), 15, 255)));
             break;
           case PageId::system:
@@ -549,9 +521,7 @@ namespace app {
       }
 
       void onBack() override {
-        if (view == View::page && page == PageId::touchTest) {
-          showPage(PageId::display);
-        } else if (view == View::page) {
+        if (view == View::page) {
           showMenu();
         } else {
           goHome();
@@ -647,7 +617,7 @@ namespace app {
     }
     if (view == View::connected) {
       ui::setConnectionDetail(wifiManager::address().c_str(), wifiManager::rssi());
-    } else if (view == View::page && page != PageId::touchTest) {
+    } else if (view == View::page) {
       refreshPage();
     }
   }
@@ -691,15 +661,6 @@ namespace app {
     updateIdle();
     updateClockSync();
     uint32_t now = millis();
-    bool wantGestures = view == View::page && page == PageId::touchTest;
-    if (wantGestures != gesturesOn) {
-      gesturesOn = wantGestures;
-      touchPanel::setGestureMode(wantGestures);
-    }
-    if (wantGestures && now - lastTouchRefresh >= 100) {
-      lastTouchRefresh = now;
-      refreshPage();
-    }
     if (now - lastSecond >= 1000) {
       lastSecond = now;
       updateEverySecond();

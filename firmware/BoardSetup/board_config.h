@@ -36,9 +36,3 @@ constexpr int screenSize = 466;
 
 // Measured on one board: the touch controller reports positions about 1.19 times further from the centre than the finger.
 constexpr int touchScalePercent = 119;
-// Reported for a finger at the centre of the screen.
-constexpr int touchRawCentreX = 238;
-constexpr int touchRawCentreY = 239;
-// The controller's readings stop at 1 and 465 short of the rim, so a finger anywhere further out reads the same. These are the positions used for those readings.
-constexpr int touchRimLow = 18;
-constexpr int touchRimHigh = 435;
